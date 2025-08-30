@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class = "container">
+        <h1>Employee Management System</h1>
+        <p class = "sub">Module-1: Practice Variables,arrays,functions,loops and conditionals</p>
+    </header>
+
+    <main class="container grid">
+        <section class = "card">
+            <h2>Add/Update Employees</h2>
+            <form id = "employee-form">
+                <div class = "row">
+                    <label for="empID">ID(for update)</label>
+                    <input type="number" id="empID" name="empID" placeholder="Leave empty to add new"/>
+                </div>
+                <div class = "row">
+                    <label for = "name">Name<span class="req">*</span></label>
+                    <input type="text" id="name" required/>
+                </div>
+                <div class="row">
+                    <label for="position">Position<span class="req">*</span></label>
+                    <input type="text" id="position" required/>
+                </div>
+                <div class="row">
+                    <label for="department">Department<span class="req">*</span></label>
+                        <input type="text" id="department" required>
+                </div>
+                <div class="row">
+                    <label for="salary">Salary(₹)<span class="req">*</span></label>
+                    <input type="number" id="salary" min="0" required/>
+                </div>
+                <div class="row row-inline">
+                    <label for="availability">Availability</label>
+                    <input type="checkbox" id="availability" checked/>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn primary" id="addBtn">Add Employee</button>
+                    <button type="button" class="btn" id="updateBtn">Update Employee</button>
+                    <button type="reset" class="btn ghost">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Search,Sort & Remove</h2>
+            <div class="row">
+                <label for="search">Search by name</label>
+                <input type="text" id="search" placeholder="Type a name..."/>
+            </div>
+            <div class="row">
+                <label for="removeID">Remove by ID</label>
+                <div class="inline">
+                    <input type="number" id="removeID" placeholder="Employee ID"/>
+                    <button class="btn danger" id="removeBtn">Remove</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card span-2">
+            <div class="flex-between">
+                <h2>Employees</h2>
+                <small id="count"></small>
+            </div>
+            <div class="table-wrap">
+                <table id="employeesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Position</th>
+                            <th>Department</th>
+                            <th>Salary(₹)</th>
+                            <th>Available</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Employee rows will be dynamically added here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card span-2">
+            <h2>Reports</h2>
+            <div class="reports">
+                <div class="report-box">
+                    <div class="report-title">Total Salary (Available Only)</div>
+                    <div class="report-value" id="totalAvailableSalary">₹0</div>
+                </div>
+                <div class="report-box">
+                    <div class="report-title">Department-wise Salary Expense</div>
+                    <div class="table-wrap small">
+                        <table id="deptReport">
+                            <thead>
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Total Salary (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="container foot">Built with HTML, CSS, JavaScript</footer>
+    <script src="app.js"></script>
+</body>
+</html>
